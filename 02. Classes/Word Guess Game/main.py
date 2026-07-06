@@ -10,10 +10,15 @@ print("=========================\n" +
 
 print(word.get_revealed_word())
 while not word.is_over():
-    letter = input("\n Enter a letter (A-Z): ")    
-    if word.is_valid_guess(letter):
+    letter = input("\n Enter a letter (A-Z): ").strip()    
+    is_valid, message = word.is_valid_guess(letter)
+
+    if is_valid:
         word.record_guess(letter)
         print(word.get_revealed_word())
+    else:
+        print(message)
+        continue
     lives_left = word.max_mistakes - word.mistakes 
     print(" Lives left: " + str(lives_left) + "/" + 
           str(word.max_mistakes) + "\n")

@@ -15,11 +15,15 @@ class WordGame:
         self.alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
     def is_valid_guess(self, guess):
-        """Returns True if the guess is one letter and not a repeat guess."""
-        is_letter = len(guess) == 1 and guess.upper() in self.alphabet
-        was_guessed = guess.upper() in self.guessed_letters
+        """Returns whether the guess is valid and an error message if not."""
 
-        return is_letter and not was_guessed
+        if len(guess) != 1 or guess.upper() not in self.alphabet:
+            return False, "Please enter a single alphabet (A-Z)."
+
+        if guess.upper() in self.guessed_letters:
+            return False, "You have already guessed that letter."
+
+        return True, ""
 
     def record_guess(self, letter):
         """Updates game state with the guessed letter. Assumes letter is valid.
